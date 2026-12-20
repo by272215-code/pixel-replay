@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CadenceLock (Lite) - Keystroke Rhythm Authenticator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <p class="tag">SCRIPT WARS 2026 - TASK 01</p>
+    <h1>CadenceLock <span>(Lite)</span></h1>
+    <p class="subtitle">Unlock with your typing rhythm, not just your passphrase.</p>
+    <output id="profileStatus" class="status">No rhythm profile enrolled yet.</output>
+  </header>
+
+  <main class="layout">
+    <section class="card enroll-card" aria-labelledby="enrollTitle">
+      <h2 id="enrollTitle">1. Enrollment Mode</h2>
+      <p>Type the same passphrase <strong>3 times</strong> and press Enter after each attempt.
+         Example: <code>script wars 2026</code></p>
+
+      <div class="dots" aria-label="Enrollment progress">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <p id="enrollProgress" class="progress-text">Attempt 1 of 3</p>
+
+      <form id="enrollForm">
+        <label for="enrollInput">Passphrase</label>
+        <input id="enrollInput" type="text" autocomplete="off" autocapitalize="off"
+               spellcheck="false" placeholder="Type your passphrase here">
+        <div class="row">
+          <button type="submit" class="primary">Save Attempt</button>
+          <button type="button" id="clearEnrollBtn">Clear</button>
+        </div>
+      </form>
+      <output id="enrollMessage" class="message" aria-live="polite"></output>
+    </section>
+
+    <section class="card verify-card" aria-labelledby="verifyTitle">
+      <h2 id="verifyTitle">2. Unlock / Verification Mode</h2>
+      <p>Type the enrolled passphrase in your usual rhythm, then press Enter.</p>
+
+      <form id="verifyForm">
+        <label for="verifyInput">Passphrase</label>
+        <input id="verifyInput" type="text" autocomplete="off" autocapitalize="off"
+               spellcheck="false" placeholder="Type to unlock" disabled>
+
+        <label for="toleranceRange">
+          Tolerance: <strong id="toleranceValue">40%</strong>
+          <span class="hint">(minimum score needed: <span id="requiredScore">60%</span>)</span>
+        </label>
+        <input id="toleranceRange" type="range" min="10" max="80" step="5" value="40">
+
+        <div class="row">
+          <button type="submit" id="verifyBtn" class="primary" disabled>Verify Rhythm</button>
+          <button type="button" id="clearVerifyBtn">Clear</button>
+        </div>
+      </form>
+
+      <div class="score-box">
+        <div class="score-head">
+          <span>Similarity Score</span>
+          <output id="scoreValue">--</output>
+        </div>
+        <div class="score-track"><div id="scoreFill"></div></div>
+      </div>
+      <output id="verifyResult" class="message" aria-live="polite"></output>
+    </section>
+
+    <section class="card cadence-card" aria-labelledby="cadenceTitle">
+      <h2 id="cadenceTitle">3. Live Visual Cadence Bar</h2>
+      <p><span class="legend expected"></span> Expected interval
+         <span class="legend actual"></span> Your actual interval</p>
+      <div id="cadenceBars">
+        <p class="empty">Enroll a profile first. Your expected vs actual timing bars will appear here while you type.</p>
+      </div>
+      <button type="button" id="resetProfileBtn" class="danger">Reset Saved Profile</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with Vanilla HTML, CSS and JavaScript. Timing captured with performance.now().
+       Demo project only - not for real password security.</p>
+  </footer>
+</body>
+</html>
